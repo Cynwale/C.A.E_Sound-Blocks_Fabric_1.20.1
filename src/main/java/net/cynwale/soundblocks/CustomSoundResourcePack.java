@@ -119,7 +119,7 @@ public class CustomSoundResourcePack implements PackResources {
     public void close() { }
 
     public Component getTitle() {
-        return Component.literal("Sound Blocks Custom Audio");
+        return Component.translatable("Sound Blocks Custom Audio");
     }
 
     public boolean isFixed() {
