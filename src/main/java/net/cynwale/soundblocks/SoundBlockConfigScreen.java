@@ -25,9 +25,9 @@ public class SoundBlockConfigScreen {
     public static Screen create(SoundBlockEntity entity) {
         ConfigBuilder builder = ConfigBuilder.create()
                 .setParentScreen(Minecraft.getInstance().screen)
-                .setTitle(Component.literal("Sound Block Configuration"));
+                .setTitle(Component.translatable("Sound Block Configuration"));
 
-        ConfigCategory general = builder.getOrCreateCategory(Component.literal("General"));
+        ConfigCategory general = builder.getOrCreateCategory(Component.translatable("General"));
         ConfigEntryBuilder entryBuilder = builder.entryBuilder();
 
         // --- Collect Sounds (With Caching) ---
@@ -55,13 +55,19 @@ public class SoundBlockConfigScreen {
 
         // --- 1. Random Delay (Linked to Looping) ---
         AbstractConfigListEntry<?> delayEntry = entryBuilder.startIntSlider(
-                        Component.literal("Random Delay"),
+                        Component.translatable("Random Delay"),
                         entity.getRandomDelay(),
                         0, 60
                 )
                 .setDefaultValue(0)
-                .setTextGetter(val -> Component.literal(val == 0 ? "None (Continuous)" : "Max " + val + "s"))
-                .setTooltip(Component.literal("Adds a random pause between loops.\nOnly works if Looping Mode is ON."))
+                .setTextGetter(val -> {
+                    if (val == 0) {
+                        return Component.translatable("None (Continuous)");
+                    } else {
+                        return Component.translatable("Max", val, "s");
+                    }
+                })
+                .setTooltip(Component.translatable("Adds a random pause between loops.\nOnly works if Looping Mode is ON."))
                 .setSaveConsumer(newValue -> {
                     entity.setRandomDelay(newValue);
                     saveData(entity);
@@ -69,9 +75,9 @@ public class SoundBlockConfigScreen {
                 .build();
 
         // --- 2. Looping Mode ---
-        BooleanToggleBuilder loopingBuilder = entryBuilder.startBooleanToggle(Component.literal("Looping Mode"), entity.isLooping())
+        BooleanToggleBuilder loopingBuilder = entryBuilder.startBooleanToggle(Component.translatable("Looping Mode"), entity.isLooping())
                 .setDefaultValue(false)
-                .setTooltip(Component.literal("If true, sound loops while powered."))
+                .setTooltip(Component.translatable("If true, sound loops while powered."))
                 .setSaveConsumer(newValue -> {
                     entity.setLooping(newValue);
                     saveData(entity);
@@ -81,9 +87,9 @@ public class SoundBlockConfigScreen {
         general.addEntry(loopingBuilder.build());
 
         // --- 3. Play Sound (Manual) ---
-        general.addEntry(entryBuilder.startBooleanToggle(Component.literal("Play Sound (Manual)"), entity.isPoweredByGui())
+        general.addEntry(entryBuilder.startBooleanToggle(Component.translatable("Play Sound (Manual)"), entity.isPoweredByGui())
                 .setDefaultValue(false)
-                .setTooltip(Component.literal("Turn ON to power the block and play sound immediately."))
+                .setTooltip(Component.translatable("Turn ON to power the block and play sound immediately."))
                 .setSaveConsumer(newValue -> {
                     entity.setPoweredByGui(newValue);
                     saveData(entity);
@@ -92,7 +98,7 @@ public class SoundBlockConfigScreen {
 
         // 4. Volume Slider
         general.addEntry(entryBuilder.startIntSlider(
-                        Component.literal("Volume"),
+                        Component.translatable("Volume"),
                         (int) (entity.getVolume() * 100),
                         0, 200
                 )
@@ -106,7 +112,7 @@ public class SoundBlockConfigScreen {
 
         // 5. Pitch Slider
         general.addEntry(entryBuilder.startIntSlider(
-                Component.literal("Pitch"),
+                Component.translatable("Pitch"),
                 (int) (entity.getPitch() * 100), 
                 10, 200 // CHANGE: Min 10 (0.1f), Max 200 (2.0f). 0 is forbidden.
                 )
@@ -122,7 +128,7 @@ public class SoundBlockConfigScreen {
 
         // 6. Range Slider
         general.addEntry(entryBuilder.startIntSlider(
-                        Component.literal("Range"),
+                        Component.translatable("Range"),
                         entity.getRange(),
                         1, 64
                 )
@@ -139,12 +145,12 @@ public class SoundBlockConfigScreen {
 
         // 8. Sound Selection
         general.addEntry(entryBuilder.startStringDropdownMenu(
-                        Component.literal("Sound Selection"),
+                        Component.translatable("Sound Selection"),
                         currentShortName
                 )
                 .setSelections(shortNames)
                 .setDefaultValue(shortNames.get(0))
-                .setTooltip(Component.literal("Select a custom sound from the list"))
+                .setTooltip(Component.translatable("Select a custom sound from the list"))
                 .setSaveConsumer(newValue -> {
                     String fullId = "sound-blocks:" + newValue;
                     entity.setSoundId(fullId);

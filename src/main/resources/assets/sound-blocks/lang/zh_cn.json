@@ -1,0 +1,25 @@
+{
+  "subtitles.sound-blocks.electric_fan": "电风扇",
+  "subtitles.sound-blocks.electrical_transformer": "电力变压器",
+  "subtitles.sound-blocks.server_room": "服务器机房",
+  "subtitles.sound-blocks.stormy_winds_forest": "风暴森林之风",
+
+  "subtitles.sound-blocks.wind_howling_transformer_box": "变压器箱风声呼啸",
+  "block.sound-blocks.sound_block": "音响方块",
+  "Sound Blocks Custom Audio": "音响方块自定义音频",
+  "Sound Block Configuration": "音响方块配置",
+  "Random Delay": "随机延迟",
+  "Volume": "音量",
+  "Pitch": "音高",
+  "Range": "范围",
+  "Sound Selection": "音效选择",
+  "Select a custom sound from the list": "从列表中选择自定义音效",
+  "Play Sound (Manual)": "播放音效（手动）",
+  "Turn ON to power the block and play sound immediately.": "开启以激活方块并立即播放音效。",
+  "Looping Mode": "循环模式",
+  "If true, sound loops while powered.": "若开启，方块激活时将循环播放音效。",
+  "Adds a random pause between loops.\nOnly works if Looping Mode is ON.": "在循环间添加随机间隔。\n仅在循环模式开启时生效。",
+  "General": "常规设置",
+  "None (Continuous)": "无（连续播放）",
+  "Max": "最大"
+}
